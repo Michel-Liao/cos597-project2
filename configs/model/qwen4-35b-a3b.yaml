@@ -1,0 +1,25 @@
+# Qwen4-35B-A3B (Qwen/Qwen4-35B-A3B-FP8, revision 96ea0a8503cae69ab63ba4710bce595e50d2998e) behind a vLLM server the run
+# does not start: RULEFORGE_CHAT_SERVER_URL is its address and RULEFORGE_CHAT_SERVER_KEY its key, and the server's hours
+# are a spend to confirm (--yes-spend; a launched run: -- +confirm_spend=true). docs/ruleforge.md has the server's
+# command. Top-p 0.95 and top-k 20 are the checkpoint's own, which vLLM applies to a request that names neither.
+model_name: "Qwen4-35B-A3B-FP8-96ea0a85"  # the name the server serves the weights under (--served-model-name)
+model_type: "chat_server"
+model_path: null
+tp_size: null
+strip_thinking_model: null
+reasoning_parser: null
+gpt_oss_reasoning_level: null
+speculative_method: null
+num_speculative_tokens: null
+max_model_len: null
+enable_thinking: null
+attention_backend: null
+send_max_output_tokens: true
+reasoning_level: low  # none, low, high or xhigh
+max_new_tokens: 16384
+fixed_temperature: 1.0
+temperature: 1
+num_tries: 5
+max_retry_seconds: 300
+max_concurrency: 32
+seed: 16

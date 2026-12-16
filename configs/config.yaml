@@ -1,0 +1,17 @@
+defaults:
+  - model@judge_model: gemma4-31b-tp-2
+  - model@agent_model: gemma4-31b-tp-2
+  - eval_rule_set@eval_cfg: default
+  - wandb: default
+  - hydra/run: default
+  - hydra/sweep: default
+  - task: modelspec/openai
+  - override hydra/job_logging: custom
+
+run_name: default
+
+# Attempts per panel judgment, and how long one flush of judgments may keep retrying; a judgment still failing then is
+# dropped. The agents keep their model config's num_tries.
+eval_cfg:
+  panel_num_tries: 30
+  panel_max_retry_seconds: 3600

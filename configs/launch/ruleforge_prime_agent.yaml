@@ -1,0 +1,49 @@
+# RuleForge with the Prime Agent amender over ten seeds, one 4-GPU SLURM job each: the run's engine on the first two
+# GPUs, the endpoint its sessions call on the last two. Twice ruleforge_modelspec's GPUs at half its time limit: the
+# same GPU-hours a seed.
+backend: slurm
+gpu-count: 4
+cpus: 8
+mem-gb: 96
+timeout-min: 1440
+resumable: false    # a requeued run would find its output dir claimed and stop
+env: ["WANDB_GROUP_TIMESTAMP={launch_id}"]
+axis: ["judge_model.seed=1..10"]
+vars:
+  task: modelspec/openai_inconsistency_v2_prime_agent
+  prompt: naive
+  run_name: null
+  weights: gemma-4-31B-it       # the endpoint's weights and served name; the judge's are its model config's
+  tool_call_parser: gemma4      # vLLM 0.28's; 0.19's changes or loses a streamed call (docs/ruleforge.md)
+  reasoning_parser: gemma4
+args:
+  - python
+  - -m
+  - ruleforge.optimize.agents.prime.endpoint
+  - --model-path
+  - "{model_root}/{weights}"
+  - --served-name
+  - "{weights}"
+  - --gpus
+  - "2"
+  - --tool-call-parser
+  - "{tool_call_parser}"
+  - --reasoning-parser
+  - "{reasoning_parser}"
+  - --serve
+  - "--trust-remote-code --attention-backend TRITON_ATTN --max-num-seqs 512"
+  - --log
+  - "experiments/results/sweep/modelspec/openai_inconsistency_v2_prime_agent/{launch_id}/endpoint_{member}.log"
+  - --
+  - python
+  - -m
+  - ruleforge.launch.programs.optimize
+  - task={task}
+  - run_name={run_name}
+  - model@judge_model=gemma4-31b-tp-2
+  - model@agent_model=gemma4-31b-tp-2
+  - eval_cfg.reasoning_prompt_style={prompt}
+  # the name the sessions ask the endpoint for is the one it serves the weights under
+  - rule_amendment.prime_agent_model={weights}
+  - "hydra.run.dir=experiments/results/sweep/${task_spec}/${task_name}/{launch_id}/{member}"
+  - hydra.job.num={member}

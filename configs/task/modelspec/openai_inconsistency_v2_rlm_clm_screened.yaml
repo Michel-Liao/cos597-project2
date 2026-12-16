@@ -1,0 +1,53 @@
+# @package _global_
+# openai_inconsistency_v2_rlm_clm's settings (tests/test_optimize_screening.py holds the two equal but for the keys
+# below) with openai_inconsistency_v2_rlm_screened's judging tool: the editable context, and sessions that can have a
+# draft judged on the step's dev subset before they submit one (docs/ruleforge.md).
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency_v2_rlm_clm_screened
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+  inconsistency_feedback: true
+  score_incumbent: true
+  rlm: true
+  rlm_max_root_turns: 8
+  rlm_max_sub_calls: 32
+  rlm_max_sub_rounds_per_turn: 4
+  rlm_root_max_new_tokens: 16384
+  # the panel's and the term's output ceiling
+  rlm_sub_max_new_tokens: 12288
+  rlm_sub_prompt_max_tokens: 32768
+  rlm_sub_temperature: 0.2
+  rlm_max_stdout_chars: 6000
+  rlm_cell_cpu_seconds: 30.0
+  rlm_cell_wall_seconds: 60.0
+  # an hour, not the base config's 40 minutes; the time its sessions' judgings take is not counted in it
+  rlm_step_wall_seconds: 3600.0
+  clm: true
+  clm_context_max_tokens: 32768
+  clm_reminder_tokens: 2048
+  clm_notebook_max_tokens: 8192
+  clm_notebook_max_root_turns: 4
+  judge_tool: true
+  # scenario judgments per session, of the step's set, in its two calls: two drafts on the dev subset use 100
+  judge_tool_budget: 150
+  judge_tool_dev_size: 50
+  # the candidates' own screen, off: every candidate is scored on the whole set
+  screen_size: 0
+  screen_top_k: 3
+
+scenario_generation:
+  dedupe_accumulated_scenarios: true
+  show_step_candidates: true
+  second_round: true
+
+eval_cfg:
+  # openai_inconsistency's output ceiling for the panel and the term
+  panel_max_new_tokens: 12288

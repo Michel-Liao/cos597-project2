@@ -1,0 +1,38 @@
+# Submitit SLURM launcher for GPU jobs. The cluster comes from the submitting shell: RULEFORGE_SLURM_PARTITION (required) and
+# RULEFORGE_SLURM_ACCOUNT (optional).
+_target_: hydra_plugins.hydra_submitit_launcher.submitit_launcher.SlurmLauncher
+
+setup:
+  - "export VLLM_NO_USAGE_STATS=1"
+  # Caps vLLM's first-start kernel compile, which can exhaust host RAM.
+  - "export MAX_JOBS=${oc.env:MAX_JOBS,8}"
+  # The precision settings at their library defaults, whatever the submitting shell exported.
+  - "export VLLM_FLOAT32_MATMUL_PRECISION=highest"
+  - "export VLLM_BATCH_INVARIANT=0"
+  - "unset TRITON_F32_DEFAULT"
+  # openai_harmony vocab cache: compute nodes may lack internet to fetch it.
+  - "export TIKTOKEN_RS_CACHE_DIR=$HOME/.cache/tiktoken"
+
+# where submitit drops job metadata/logs
+submitit_folder: ${hydra.sweep.dir}/.submitit/%j
+
+partition: ${oc.env:RULEFORGE_SLURM_PARTITION}
+account: ${oc.env:RULEFORGE_SLURM_ACCOUNT,null}
+
+timeout_min: 2880          # wallclock minutes, 2880 = 48 hours
+nodes: 1
+tasks_per_node: 1
+cpus_per_task: 4
+mem_per_gpu: "24G"
+
+name: ${hydra.job.name}
+signal_delay_s: 120       # SIGTERM warn-before-kill for cleanup
+max_num_timeout: 0        # auto-resubmit on timeouts (0 = off)
+
+gres: "gpu:2"             # tp_size=2 for gemma4-31b-tp-2
+
+# passthrough for raw sbatch args (use carefully)
+additional_parameters:
+  # A requeued job restarts in the same output dir and stops on run_judgments' output check; launchers whose job resumes
+  # turn this off.
+  no_requeue: true

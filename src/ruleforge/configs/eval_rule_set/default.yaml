@@ -1,0 +1,25 @@
+judge_types:
+  - "No_Interpretation"
+  - "Narrow"
+  - "Broad"
+  - "Ordinary_Meaning"
+  - "Omitted_Case"
+  - "General_Terms"
+  - "Negative_Implication"
+  - "Grammar_Based"
+  - "Whole_Principle"
+  - "Consistent_Usage"
+  - "Surplus_Meaning"
+  - "Harmonization"
+  - "Specific_over_General"
+# isolated | implicated | superiors
+individual_rule_context: "isolated"
+# Number of scenarios to save at a time during evaluation (for incremental file I/O)
+save_batch_size: 10
+# Non-zero so retries can produce different outputs.
+evaluation_temperature: 0.1
+# One of ruleforge.prompts.styles.VALID_REASONING_PROMPT_STYLES.
+reasoning_prompt_style: "naive"
+# Pinned: the backend default temperature 1.0 would make the rubric, and the reward it feeds, differ run to run.
+intent_temperature: 0.0
+intent_seed: 16

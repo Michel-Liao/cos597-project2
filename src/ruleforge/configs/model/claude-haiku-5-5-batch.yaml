@@ -1,0 +1,28 @@
+# Claude Haiku 5.5 through Anthropic's Message Batches API (half the standard price). Needs ANTHROPIC_API_KEY and
+# --yes-spend; RULEFORGE_BATCH_ROOT holds the batch state (unset: the campaign root's batch/).
+model_name: "claude-haiku-5-5"
+model_type: "anthropic_batch"
+model_path: null
+tp_size: null
+strip_thinking_model: null
+reasoning_parser: null
+gpt_oss_reasoning_level: null
+speculative_method: null
+num_speculative_tokens: null
+max_model_len: null
+enable_thinking: null
+attention_backend: null
+batch_root: ${rf.env:BATCH_ROOT,null}
+batch_poll_seconds: 60
+max_enqueued_tokens: null
+# Null waits indefinitely; a request expires on Anthropic's side after 24 h.
+batch_timeout_seconds: null
+send_max_output_tokens: true
+reasoning_level: medium
+thinking_display: summarized
+max_new_tokens: 16384
+fixed_temperature: 1.0
+temperature: 1
+# A retry is another whole batch and another wait.
+num_tries: 3
+seed: 16

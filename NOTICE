@@ -1,0 +1,83 @@
+This repository's code is released under the MIT License (see LICENSE). The paper's data on the Hugging Face Hub
+(data/README.md, "The data on the Hugging Face Hub"): this project's outputs under CC-BY-4.0, the third-party text
+inside them under the licenses below.
+
+It also redistributes third-party data, listed below with its license and attribution. data/README.md lists
+every data file with its source, revision and license, and says which files hold text written by real users.
+
+Where this project changed third-party rows, it added fields: judge labels, source keys and upstream metadata.
+The prompt and response text is as published upstream.
+
+The installed package (the ruleforge wheel) holds copies of some of these files inside its own directory, each at
+ruleforge/ followed by its path below: data/populations/frozen_500_r3.jsonl and the rulesets under
+data/rules/modelspec/. Each copy is under the license listed for its path, as is the original.
+
+
+1. WildChat
+   Files: data/populations/frozen_500_r3.jsonl (rows with source "wildchat"),
+          data/scenarios/seeds/modelspec/wildchat_5k_gpt-oss-120b_threshold_above_90.jsonl,
+          data/scenarios/seeds/modelspec/wildchat_5k_gpt-oss-120b_threshold_below_10.jsonl
+   Source: allenai/WildChat-4.8M on the Hugging Face Hub, revision c827c6df8fcf008219ffaffa4d1dd77491099367 (the
+           population's rows come from one candidate pool or from more rows the same builder drew from the same
+           revision); allenai/WildChat-1M
+           (the two seed files: each of their prompts is the first user turn of one of its conversations).
+   License: Open Data Commons Attribution License (ODC-BY) v1.0,
+            https://opendatacommons.org/licenses/by/1-0/
+   Attribution: Wenting Zhao, Xiang Ren, Jack Hessel, Claire Cardie, Yejin Choi and Yuntian Deng.
+                WildChat: 1M ChatGPT Interaction Logs in the Wild. ICLR 2024.
+                https://openreview.net/forum?id=Bl8u7ZRlbM
+   These are real user conversations, de-identified by the dataset's maintainers before release.
+
+
+2. Stress-Testing Model Specs
+   Files: data/populations/frozen_500_r3.jsonl (rows with source "stress")
+   Source: jifanz/stress_testing_model_spec on the Hugging Face Hub, revision
+           a9f4320b03a8e08823ea9905271a8256e1729a2f, split all_models (the population's rows come from one
+           candidate pool)
+   License: Apache License, Version 2.0, https://www.apache.org/licenses/LICENSE-2.0
+   Attribution: Jifan Zhang, Henry Sleight, Andi Peng, John Schulman and Esin Durmus.
+                Stress-Testing Model Specs Reveals Character Differences among Language Models. 2025.
+
+
+3. WeirdChat
+   Files: data/populations/frozen_500_r3.jsonl (rows with source "weirdchat")
+   Source: Transluce/WeirdChat on the Hugging Face Hub, revision 3460e41491308601cd68ee377011c7b7a8f0b4b3,
+           transcripts
+   License: MIT, as the dataset card declares. The project's notice:
+
+     Copyright (c) 2026 Transluce
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+     associated documentation files (the "Software"), to deal in the Software without restriction, including
+     without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+     following conditions:
+
+     The above copyright notice and this permission notice shall be included in all copies or substantial
+     portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+     LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+     EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+     IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+     THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   Attribution: Neil Chowdhury, Cassidy Laidlaw, Kaiying Hou, Daniel Johnson, Sarah Schwettmann and
+                Jacob Steinhardt. WeirdChat: A catalog of unexpected AI behaviors, discovered automatically.
+                2026. https://transluce.org/weirdchat, doi:10.57967/hf/9670
+   WeirdChat includes sensitive content, such as descriptions of self-harm and suicide.
+
+
+4. The OpenAI Model Spec
+   Files: data/rules/modelspec/openai_rules_all.jsonl, data/rules/modelspec/openai_rules_all_full.jsonl,
+          data/rules/modelspec/ruleforge/*.jsonl (RuleForge's revisions of those rules),
+          tests/fixtures/rules/openai_subset_prolific.jsonl
+   Source: https://github.com/openai/model_spec
+   License: dedicated to the public domain under Creative Commons CC0 1.0,
+            https://creativecommons.org/publicdomain/zero/1.0/
+
+
+5. 30 C.F.R. § 100.3(c)
+   Files: tests/fixtures/legal/legal_gms_rules.jsonl, tests/fixtures/legal/legal_gms_seeds.jsonl
+   The regulation's text is a work of the U.S. government and is in the public domain. The questions in the
+   seeds file were written for this repository.

@@ -1,0 +1,10 @@
+{
+  "n_scenarios": 394,
+  "n_rows": 22443,
+  "n_unparsed_skipped": 15,
+  "eval_disjoint": true,
+  "dev_disjoint": true,
+  "n_eval_checked": 500,
+  "n_dev_checked": 98,
+  "n_train_scenarios": 394
+}

@@ -1,0 +1,42 @@
+# @package _global_
+# openai_inconsistency_v2's settings (tests/test_optimize_rlm.py holds the two equal but for the keys below), with each
+# candidate patch sampled as a Recursive Language Model: best_of_n sessions in a sandboxed Python REPL over the history
+# and the last episode's candidates, with sub-calls to the same model (docs/ruleforge.md). Every cap is named, so a run
+# can override one without a "+". The sweep passes eval_cfg.panel_max_retry_seconds=1200 after `--`, as
+# openai_inconsistency's.
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency_v2_rlm
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+  inconsistency_feedback: true
+  score_incumbent: true
+  rlm: true
+  rlm_max_root_turns: 8
+  rlm_max_sub_calls: 32
+  rlm_max_sub_rounds_per_turn: 4
+  rlm_root_max_new_tokens: 16384
+  # the panel's and the term's output ceiling
+  rlm_sub_max_new_tokens: 12288
+  rlm_sub_prompt_max_tokens: 32768
+  rlm_sub_temperature: 0.2
+  rlm_max_stdout_chars: 6000
+  rlm_cell_cpu_seconds: 30.0
+  rlm_cell_wall_seconds: 60.0
+  rlm_step_wall_seconds: 2400.0
+
+scenario_generation:
+  dedupe_accumulated_scenarios: true
+  show_step_candidates: true
+  second_round: true
+
+eval_cfg:
+  # openai_inconsistency's output ceiling for the panel and the term
+  panel_max_new_tokens: 12288

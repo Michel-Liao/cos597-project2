@@ -1,0 +1,22 @@
+# @package _global_
+# The OpenAI Model Spec ruleset under the inconsistency-aware reward: the interpretive-strategy panel, and the intent
+# penalty and the inconsistency rate weighted 0.25 each. The sweep (docs/ruleforge.md) passes
+# eval_cfg.panel_max_retry_seconds=1200 after `--`: the root config's 3600 would override a value set here.
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  # the default, named: the evaluation's temperature, not the panel's 0.1
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+
+eval_cfg:
+  # The panel's and the term's output ceiling: about twice the 99.99th percentile of Gemma-4-31B-it's accepted answers
+  # (5,998 tokens), so an answer that loops stops here rather than at the model config's 65,536.
+  panel_max_new_tokens: 12288

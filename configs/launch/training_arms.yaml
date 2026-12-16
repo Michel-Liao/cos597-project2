@@ -1,0 +1,29 @@
+# A GRPO checkpoint's evaluation on SLURM GPUs, for any model: the base model and one merged checkpoint, five
+# temperature-1 draws each.
+backend: slurm
+gpu-count: "{gpus}"
+mem-gb: "{mem_gb}"
+timeout-min: 360
+qos: normal
+resumable: true
+campaign-id: "{campaign_id}"
+population: populations/frozen_500_r3.jsonl
+expect-population-sha256: c16f66f4ad3fc93fad46bf31efaa8325f30fb750104d1e13a9326b7cd46b10d4
+shards: 25
+pack-draws: true
+axis:
+  - "figure5.policy={policy},base"
+vars:
+  serving: null  # the serving option (configs/training_serving/<serving>.yaml)
+  gpus: null                # its engine's tensor-parallel size
+  mem_gb: null              # the job's host memory (GiB)
+  campaign_id: null         # the root: sampling/<campaign id>
+  policy: grpo              # the checkpoint arm's label (the family is base+{policy})
+  checkpoint: null          # its merged weights directory, an artifact path
+  checkpoint_sha256: null   # their digest: merge_manifest.json's result.weights_sha256
+args:
+  - --config-name
+  - sampling_training
+  - training_serving={serving}
+  - figure5.family=base+{policy}
+  - "+figure5.policies.{policy}={model_path: ${oc.env:RULEFORGE_ARTIFACT_ROOT}/{checkpoint}, weights_sha256: '{checkpoint_sha256}'}"

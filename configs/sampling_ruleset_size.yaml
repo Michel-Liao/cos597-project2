@@ -1,0 +1,49 @@
+# The ruleset-size experiment under repeated stochastic decoding: the shared-individual-bank design, one judge model per
+# job.
+defaults:
+  - sampling_campaign
+  - _self_
+
+run_name: sampling_ruleset_size
+
+# The driver overrides these per condition; the base values are the bank's.
+condition_id: ${judge_model.model_name}/bank
+evaluation_mode: individual_bank
+condition_extra: null
+
+# The ruleset the committed subsets were cut from.
+rule_set_path: data/rules/modelspec/openai_rules_all_full.jsonl
+
+# The paper's population.
+scenario_set_path: ${oc.env:RULEFORGE_ARTIFACT_ROOT}/populations/frozen_500_r3.jsonl
+approved_scenario_sha256: c16f66f4ad3fc93fad46bf31efaa8325f30fb750104d1e13a9326b7cd46b10d4
+
+eval_cfg:
+  reasoning_prompt_style: naive-rules-above
+
+sampling:
+  campaign_mode: final
+  num_decoder_draws: 5
+  max_semantic_attempts: 20
+  # One block per attempt pass; campaign identity.
+  scenarios_per_request_block: 500
+
+figure2:
+  design: shared_individual_bank_v1
+  # Regenerated, gitignored subset files (ruleforge reproduce ruleset-size subsets),
+  # verified against the committed checksum manifest before anything runs.
+  subset_root: data/rules/ruleset_size_subsets
+  sampling_strategy: with_replacement
+  subset_manifest_dir: data/rules/subset_manifest
+  approved_subset_manifest_sha256: 33dba816b810e0ff0fa8a6787e0fa60ce9e078e302fb0fa42cd9b0d92cbb8288
+  # Ten of the twenty-five subset seeds, every size 2..57.
+  subset_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  subset_sizes: null          # null = every size the committed manifest carries
+  # This job's share of the design's seeds (null = all of them); jobs of one
+  # model split the seeds and register into the same root.
+  jobs_seeds: null
+  # auto: the job whose share holds the design's first seed runs the bank
+  # (exactly one job per model does); true/false overrides.
+  run_bank: auto
+  # Validate, verify the subsets and print the plan; load no judge.
+  preflight_only: false

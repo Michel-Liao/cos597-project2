@@ -1,0 +1,30 @@
+# Claude Haiku 5.5 through Anthropic's synchronous Messages API, up to max_concurrency calls open at once. Needs
+# ANTHROPIC_API_KEY and a confirmed spend (--yes-spend; a launched run: -- +confirm_spend=true). Every request asks this
+# model and no other, thinks (adaptive, at reasoning_level) and carries no temperature and no seed.
+model_name: "claude-haiku-5-5"
+model_type: "anthropic"
+model_path: null
+tp_size: null
+strip_thinking_model: null
+reasoning_parser: null
+gpt_oss_reasoning_level: null
+speculative_method: null
+num_speculative_tokens: null
+max_model_len: null
+enable_thinking: null
+attention_backend: null
+send_max_output_tokens: true  # the API requires max_tokens, which the model's thinking counts toward
+reasoning_level: medium
+thinking_display: summarized
+# An answer is sent whole, not as a stream, so the SDK refuses a ceiling above 21333 (judges.providers).
+max_new_tokens: 16384
+fixed_temperature: 1.0
+temperature: 1 # Must be 1
+num_tries: 5
+max_retry_seconds: 300
+# A judgment whose prompt the API declines is asked three times in all (the first ask and two more) and has then run
+# out, so its scenario is skipped under rule_amendment.skip_exhausted_scenarios. Read by the optimizer's panel and
+# inconsistency term; a config without the key sets no cap.
+refused_asks: 3
+max_concurrency: 32
+seed: 16

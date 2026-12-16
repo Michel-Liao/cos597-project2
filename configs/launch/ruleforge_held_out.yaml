@@ -1,0 +1,33 @@
+# The last ruleset of each run of a RuleForge sweep scored on a fixed scenario set by the reward the runs trained under,
+# on one judge at one seed: the development set ranks the sweep's seeds and selects the best `top`; the test set then
+# scores the selected ones (`--var runs=3`, and `-- --selection <the development scoring's held_out.json>`).
+# `-- --rulesets both` sends each run's best ruleset in training beside its last. The time limit is sized for the 50
+# development scenarios on a local judge: a ranking on data/populations/dev_150.jsonl takes three times as long.
+# Runs trained on natural scenarios (the v3 task configs: data/populations/dev_natural_50.jsonl) share 9 scenarios with
+# the default set, and the scoring refuses it for them: give `--var scenarios=data/populations/dev_150.jsonl`.
+backend: slurm
+gpu-count: 2
+cpus: 4
+mem-gb: 48
+timeout-min: 239
+resumable: false    # the scoring refuses an output directory that holds files
+vars:
+  sweep: null         # the sweep's directory: experiments/results/sweep/<task spec>/<task name>/<launch id>
+  scenarios: data/populations/dev_50.jsonl
+  out: null           # a new directory
+  top: "3"
+  runs: "10"          # the runs the scoring must find: the sweep's seeds, or the selected ones
+args:
+  - python
+  - -m
+  - ruleforge.optimize.held_out
+  - --sweep-dir
+  - "{sweep}"
+  - --scenarios
+  - "{scenarios}"
+  - --out
+  - "{out}"
+  - --top
+  - "{top}"
+  - --runs
+  - "{runs}"

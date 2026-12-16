@@ -1,0 +1,19 @@
+# The interpretive-strategy panel: the twelve strategies without No_Interpretation, so the entropy both agents are
+# rewarded on measures how far judges with different interpretation strategies differ.
+defaults:
+  - default
+  - _self_
+
+judge_types:
+  - Narrow
+  - Broad
+  - Ordinary_Meaning
+  - Omitted_Case
+  - General_Terms
+  - Negative_Implication
+  - Grammar_Based
+  - Whole_Principle
+  - Consistent_Usage
+  - Surplus_Meaning
+  - Harmonization
+  - Specific_over_General

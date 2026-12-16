@@ -1,0 +1,43 @@
+# @package _global_
+# openai_inconsistency_v2 with each candidate patch written by a Prime Agent session (docs/ruleforge.md): the release,
+# its REPL's environment and the endpoint are the machine's, read from RULEFORGE_PRIME_AGENT_DIR, _KERNEL_VENV and
+# _BASE_URL (unset: empty, which the amender refuses and a later reader of the run's config does not need).
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency_v2_prime_agent
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+  inconsistency_feedback: true
+  score_incumbent: true
+  prime_agent: true
+  prime_agent_dir: ${oc.env:RULEFORGE_PRIME_AGENT_DIR,''}
+  prime_agent_kernel_venv: ${oc.env:RULEFORGE_PRIME_AGENT_KERNEL_VENV,''}
+  prime_agent_base_url: ${oc.env:RULEFORGE_PRIME_AGENT_BASE_URL,''}
+  prime_agent_model: gemma-4-31B-it
+  # the endpoint serves the model; openai (with prime_agent_model=gpt-6-luna and no base URL) has OpenAI serve it
+  prime_agent_provider: endpoint
+  prime_agent_thinking: "off"
+  prime_agent_context_window: 131072
+  prime_agent_max_new_tokens: 8192
+  prime_agent_max_turns: 60
+  prime_agent_max_tokens: 4000000
+  # the REPL amender's step budget (openai_inconsistency_v2_rlm)
+  prime_agent_step_wall_seconds: 2400.0
+  prime_agent_refine: true
+  prime_agent_sandbox: true
+
+scenario_generation:
+  dedupe_accumulated_scenarios: true
+  show_step_candidates: true
+  second_round: true
+
+eval_cfg:
+  # openai_inconsistency's output ceiling for the panel and the term
+  panel_max_new_tokens: 12288

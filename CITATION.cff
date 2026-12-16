@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or its data, please cite the paper."
+title: "Aligning Judge Models to Be Logically Consistent Multi-Rule Interpreters"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/princeton-polaris-lab/inconsistent-judges"
+authors:
+  - given-names: Michel
+    family-names: Liao
+  - given-names: Nimra
+    family-names: Nadeem
+  - given-names: Luxi
+    family-names: He
+  - given-names: Peter
+    family-names: Henderson
+preferred-citation:
+  type: article
+  title: "Aligning Judge Models to Be Logically Consistent Multi-Rule Interpreters"
+  year: 2026
+  authors:
+    - given-names: Michel
+      family-names: Liao
+    - given-names: Nimra
+      family-names: Nadeem
+    - given-names: Luxi
+      family-names: He
+    - given-names: Peter
+      family-names: Henderson

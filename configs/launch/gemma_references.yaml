@@ -1,0 +1,23 @@
+# Gemma 4 31B-it's references for the checkpoint report on SLURM GPUs: the base policy's dev campaigns, one root per stage.
+backend: slurm
+gpu-count: 2        # Gemma's fp32 engine at tensor-parallel size 2 (the launcher's defaults: 4 CPUs a GPU)
+mem-gb: 160         # an fp32 campaign at TP 2 held 130 GiB of host memory
+timeout-min: "{timeout_min}"
+qos: normal
+resumable: true
+population: "{population}"
+expect-population-sha256: "{population_sha256}"
+pack-draws: true
+vars:
+  stage: null               # references_bank | references_full
+  campaign_prefix: null     # grpo_dev.campaign_prefix
+  population: null          # the references population, an artifact path
+  population_sha256: null
+  timeout_min: 480          # 720 for the bank's shards
+args:
+  - --config-name
+  - sampling_training_dev
+  - training_serving=gemma_merged_fp32
+  - figure5.policy=base
+  - grpo_dev.stage={stage}
+  - grpo_dev.campaign_prefix={campaign_prefix}

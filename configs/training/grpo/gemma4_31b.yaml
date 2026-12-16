@@ -1,0 +1,42 @@
+# @package _global_
+# GRPO training on Gemma 4 31B-it: base.yaml with this model's data, memory plan and layout.
+defaults:
+  - base
+  - _self_
+
+model:
+  path: ${oc.env:RULEFORGE_MODEL_ROOT}/gemma-4-31B-it
+  # null: the preset's float32; bfloat16 only where an fp32 master does not fit
+  master_dtype: null
+
+sync_probe:
+  # the decoder's final norm, as Gemma 4's class names it
+  plain_modules: [model.language_model.norm]
+
+anchor:
+  anchor_accum: 2  # 4 ranks x 1 x 2 = 8 replay rows a step
+
+reward:
+  favoured_no_rate: true            # log consistency/yes_rate_favoured_no/{num,den}: the yes rate on rows favouring no
+
+wandb:
+  group: gemma-grpo
+
+grpo:
+  # 4 ranks x 1 x 8 = 32 completions (4 prompts) a step; each rank's 8 are one whole group
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  # one engine per 4 ranks; TP must split Gemma's 32 heads and 4 global KV heads: 1, 2 or 4
+  vllm_tensor_parallel_size: 4
+  vllm_gpu_memory_utilization: 0.40
+  fsdp: true
+  fsdp_config:
+    version: 2
+    # Gemma4ForConditionalGeneration's _no_split_modules names layers the text-only checkpoint lacks; wrap its decoder
+    # layers.
+    transformer_layer_cls_to_wrap: [Gemma4TextDecoderLayer]
+    reshard_after_forward: true
+    # accelerate's own rank-0 loading (true) is refused by the plan.
+    cpu_ram_efficient_loading: false
+    # the adapter file is written from a full state dict; the resume state is the trainer's own sharded one
+    state_dict_type: FULL_STATE_DICT

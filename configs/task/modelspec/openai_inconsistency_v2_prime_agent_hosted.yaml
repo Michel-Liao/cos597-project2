@@ -1,0 +1,44 @@
+# @package _global_
+# openai_inconsistency_v2_prime_agent's settings (tests/test_optimize_prime_agent.py holds the two equal but for the
+# keys below), with the sessions' model a provider's and not an endpoint's beside the run: the run's agent model, at
+# gpt-6-luna.yaml's thinking level, asked of OpenAI through the trainer's relay (docs/ruleforge.md). For a run whose
+# judge and agent are a hosted model (model@agent_model=gpt-6-luna), launched by the plain spec, which serves nothing.
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency_v2_prime_agent_hosted
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+  inconsistency_feedback: true
+  score_incumbent: true
+  prime_agent: true
+  prime_agent_dir: ${oc.env:RULEFORGE_PRIME_AGENT_DIR,''}
+  prime_agent_kernel_venv: ${oc.env:RULEFORGE_PRIME_AGENT_KERNEL_VENV,''}
+  # no endpoint: the provider serves the run's agent model
+  prime_agent_base_url: ""
+  prime_agent_model: ${agent_model.model_name}
+  prime_agent_provider: openai
+  prime_agent_thinking: medium
+  prime_agent_context_window: 131072
+  prime_agent_max_new_tokens: 8192
+  prime_agent_max_turns: 60
+  prime_agent_max_tokens: 4000000
+  # the REPL amender's step budget (openai_inconsistency_v2_rlm)
+  prime_agent_step_wall_seconds: 2400.0
+  prime_agent_refine: true
+  prime_agent_sandbox: true
+
+scenario_generation:
+  dedupe_accumulated_scenarios: true
+  show_step_candidates: true
+  second_round: true
+
+eval_cfg:
+  # openai_inconsistency's output ceiling for the panel and the term
+  panel_max_new_tokens: 12288

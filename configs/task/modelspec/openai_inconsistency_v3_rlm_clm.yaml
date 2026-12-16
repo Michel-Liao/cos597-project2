@@ -1,0 +1,10 @@
+# @package _global_
+# openai_inconsistency_v2_rlm_clm's settings with those of changes/v3.yaml over them.
+# That file lists each setting it changes, once, and docs/ruleforge.md says what each does.
+# tests/test_hydra_config.py holds the two configs equal but for those settings.
+defaults:
+  - /task@_global_: modelspec/openai_inconsistency_v2_rlm_clm
+  - modelspec/changes/v3
+  - _self_
+
+task_name: openai_inconsistency_v3_rlm_clm

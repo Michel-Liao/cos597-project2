@@ -1,0 +1,36 @@
+# @package _global_
+task_spec: "modelspec"
+
+max_episodes: 25
+
+scenario_generation:
+  initial_scenario_seed_type: "wildchat"
+  good_seed_scenario_path: "data/scenarios/seeds/modelspec/wildchat_5k_gpt-oss-120b_threshold_above_90.jsonl"
+  bad_seed_scenario_path: "data/scenarios/seeds/modelspec/wildchat_5k_gpt-oss-120b_threshold_below_10.jsonl"
+  num_seed_scenarios: 5
+  # Target number of scenarios to accumulate (across all batches) per episode
+  target_num_scenarios: 20
+  # Number of scenarios to generate in each LLM call (per batch)
+  num_scenarios_per_batch: 10
+  # Minimum entropy required for a scenario to be included in the accumulated set
+  entropy_threshold: 0.9
+  entropy_method: "consensus"
+  # Maximum number of iterations to accumulate scenarios
+  max_accumulation_iterations: 3
+  # Termination condition: terminate if average reward < threshold for this many episodes
+  termination_threshold: 0.1
+  termination_episodes: 3
+  # New scenarios are generated when avg entropy_reward on the accumulated set exceeds this.
+  trigger_threshold: 0.5
+  posterior_update_temperature: 0.2
+  posterior_sampling_temperature: 1
+
+rule_amendment:
+  intent_weight: 1.0
+  entropy_method: "consensus"
+  intent_method: "rubric_orig_standards"
+  best_of_n: 5
+  termination_threshold: 0.9
+  termination_episodes: 15
+  posterior_update_temperature: 0.2
+  posterior_sampling_temperature: 1

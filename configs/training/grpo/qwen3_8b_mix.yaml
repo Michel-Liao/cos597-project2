@@ -1,0 +1,17 @@
+# @package _global_
+# GRPO training on Qwen3-8B under the verdict-mix recipe: qwen3_8b.yaml with that recipe's objective and layout.
+defaults:
+  - qwen3_8b
+  - _self_
+
+reward:
+  favoured_no_rate: true            # log consistency/yes_rate_favoured_no/{num,den}: the yes rate on rows favouring no
+
+anchor:
+  anchor_accum: 2  # 4 ranks x 1 x 2 = 8 replay rows a step
+
+wandb:
+  group: qwen-grpo-mix
+
+grpo:
+  gradient_accumulation_steps: 4  # 4 ranks x 2 x 4 = 32 completions (4 prompts) a step

@@ -1,0 +1,41 @@
+# What `ruleforge grpo report` computes on a training run's saves: the dev scenarios and draws, the null behind each
+# tolerance, and the interval around m1. docs/training_report.md says what each gate statistic measures.
+ruleset_sha256: a99062f00a9ff616cba4d548e9cd59460dc4ee52fc46e3de4a4eb2579a260228
+
+# Each tolerance is this quantile of the base-against-base null, in the direction that counts against a save.
+null_model:
+  resamples: 10000
+  seed: 16
+  level: 0.95
+# Under these gates' tolerances: a floor of 3 / n.
+floored_gates: [G2, G3, G4]
+# The percentile bootstrap over scenarios behind m1's interval.
+interval:
+  resamples: 10000
+  seed: 16
+  level: 0.95
+
+stage1:
+  draws: 2                            # a save's full-set draws
+  dev_scenarios: 150                  # fixed by source (largest remainder) in SHA-256(seed:id) order
+  seed: 16
+  base_draws: 8                       # the base's full-set draws
+  base_reference_draws: [0, 1, 2, 3]  # what a save is compared with; the null splits all the base's draws
+  # The scenario subsets each statistic is computed on.
+  subsets:
+    m1: [dev]
+    G1: [dev]
+    G2: [dev]
+    G3: [dev, dev_nonyes]
+    G4: [dev, dev_nonyes]
+    G6: [dev]
+    G7: [dev]
+  many_yes: 29                        # G6: maps with at least this many yes labels (of 57)
+  thinking:                           # G7: fixed thresholds
+    median_ratio: 0.5
+    max_empty_share: 0.02
+probe:                                # G5p: isolated rules, one draw of a save
+  scenarios: 100                      # dev scenarios, fixed as stage 1's are
+  seed: 16
+  bank_draws: 4                       # the base's per-rule draws
+  base_reference_draw: 0

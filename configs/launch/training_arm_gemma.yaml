@@ -1,0 +1,7 @@
+# Gemma 4 31B-it's training evaluation on SLURM GPUs: the base model and one merged GRPO checkpoint in one campaign
+# root.
+preset: training_arms
+vars:
+  serving: gemma_merged_fp32
+  gpus: "2"                 # gemma4-31b-fp32's tensor-parallel size (the launcher's 4 CPUs a GPU: 8)
+  mem_gb: "160"  # MaxRSS at most 131 GiB in fp32 TP-2 campaigns

@@ -1,0 +1,29 @@
+# RuleForge with its judge on one hosted model and its agents on another, over five seeds: one CPU job a seed, each
+# model asked through its provider's API (docs/ruleforge.md on the openai_inconsistency_v3 configs). On Modal:
+# --backend modal with a --secret for each provider's key.
+backend: slurm
+gpu-count: 0
+cpus: 2
+mem-gb: 4
+timeout-min: 1440
+resumable: false    # a requeued run would find its output dir claimed and stop
+env: ["WANDB_GROUP_TIMESTAMP={launch_id}"]
+# the agents' engine is not the judge's, so its seed is swept with the judge's: alone it would stay its model config's
+axis: ["judge_model.seed+agent_model.seed=1..5"]
+vars:
+  task: modelspec/openai_inconsistency_v3
+  prompt: reasoned          # the panel's style, the task config's own
+  judge: claude-haiku-5-5   # the panel, the inconsistency term, the intent rubric, the judging tools and the screen
+  agent: gpt-6-luna         # the rule amender and the scenario generator (a Prime Agent arm's sessions too)
+  run_name: null
+args:
+  - python
+  - -m
+  - ruleforge.launch.programs.optimize
+  - task={task}
+  - run_name={run_name}
+  - model@judge_model={judge}
+  - model@agent_model={agent}
+  - eval_cfg.reasoning_prompt_style={prompt}
+  - "hydra.run.dir=experiments/results/sweep/${task_spec}/${task_name}/{launch_id}/{member}"
+  - hydra.job.num={member}

@@ -1,0 +1,26 @@
+# The ruleset-size experiment under repeated stochastic decoding on the open judges, on SLURM GPUs.
+backend: slurm
+gpu-count: "{gpus}"
+cpus: 4             # the launcher config's cpus_per_task (memory: 24 GB per GPU, the default)
+timeout-min: 10000
+qos: normal
+resumable: true
+axis:
+  - "model@judge_model+model@agent_model={models}"
+vars:
+  campaign_id: fig2-2026-09
+  models: gemma4-31b-tp-2,gpt-oss-tp-2,olmo3-32b-tp-2
+  seeds: null       # this launch's share of the design's seeds: [0,2,4,6,8], then [1,3,5,7,9]
+  gpus: 1
+args:
+  - python
+  - -m
+  - ruleforge
+  - bank
+  - run
+  - --config
+  - configs/sampling_ruleset_size.yaml
+  - --
+  - campaign_id={campaign_id}
+  - judge_model.tp_size={gpus}
+  - figure2.jobs_seeds={seeds}

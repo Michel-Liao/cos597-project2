@@ -1,0 +1,45 @@
+# @package _global_
+# openai_inconsistency_v2_rlm's settings (tests/test_optimize_clm.py holds the two equal but for the keys below), with
+# the REPL amender editing its own context and a notebook it rewrites each episode in place of the prior
+# (docs/ruleforge.md). Every budget is named, so a run can override one without a "+".
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency_v2_rlm_clm
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+  inconsistency_feedback: true
+  score_incumbent: true
+  rlm: true
+  rlm_max_root_turns: 8
+  rlm_max_sub_calls: 32
+  rlm_max_sub_rounds_per_turn: 4
+  rlm_root_max_new_tokens: 16384
+  # the panel's and the term's output ceiling
+  rlm_sub_max_new_tokens: 12288
+  rlm_sub_prompt_max_tokens: 32768
+  rlm_sub_temperature: 0.2
+  rlm_max_stdout_chars: 6000
+  rlm_cell_cpu_seconds: 30.0
+  rlm_cell_wall_seconds: 60.0
+  rlm_step_wall_seconds: 2400.0
+  clm: true
+  clm_context_max_tokens: 32768
+  clm_reminder_tokens: 2048
+  clm_notebook_max_tokens: 8192
+  clm_notebook_max_root_turns: 4
+
+scenario_generation:
+  dedupe_accumulated_scenarios: true
+  show_step_candidates: true
+  second_round: true
+
+eval_cfg:
+  # openai_inconsistency's output ceiling for the panel and the term
+  panel_max_new_tokens: 12288

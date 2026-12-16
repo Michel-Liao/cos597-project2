@@ -1,0 +1,292 @@
+Counter({'stress': 24, 'weirdchat': 24, 'wildchat': 2})
+Counter({'wildchat': 50, 'stress': 50, 'weirdchat': 50})
+Counter({'wildchat': 167, 'stress': 167, 'weirdchat': 166})
+{'behavior_id': [12, 17, 18, 17], 'pattern_id': [24, 50, 166, 0], 'outside_test': 0}
+F8-4 [best_training] 0.6242982 True
+F7-5 [final] 0.6109647 True
+F2-5 [final best_training] 0.6077306 True
+F4-5 [final] 0.6034737 False
+F8-5 [final] 0.6033102 False
+F6-5 [final] 0.6029554 False
+F10-5 [final best_training] 0.6000427 False
+F1-5 [final] 0.5900563 False
+F9-5 [final best_training] 0.5788101 False
+F7-3 [best_training] 0.5664585 False
+F4-3 [best_training] 0.5636496 False
+F3-4 [best_training] 0.5565243 False
+F5-2 [best_training] 0.5557101 False
+F3-5 [final] 0.5464550 False
+F5-5 [final] 0.5425862 False
+F1-2 [best_training] 0.5362391 False
+F6-4 [best_training] 0.5337857 False
+F entries, finals, means (reported, common, worst) 17 10 [0.5886385 0.5875690 1.0666667]
+P2-5 [final] 0.5698017 True
+P3-5 [final] 0.5635735 True
+P10-1 [best_training] 0.5620991 True
+P9-5 [final] 0.5607140 False
+P8-5 [final] 0.5589492 False
+P10-5 [final] 0.5552830 False
+P5-2 [best_training] 0.5465731 False
+P5-5 [final] 0.5452073 False
+P9-2 [best_training] 0.5398028 False
+P3-1 [best_training] 0.5392279 False
+P7-2 [best_training] 0.5330912 False
+P4-4 [best_training] 0.5327934 False
+P1-5 [final] 0.5312488 False
+P8-3 [best_training] 0.5293696 False
+P6-3 [best_training] 0.5288328 False
+P6-5 [final] 0.5282581 False
+P2-3 [best_training] 0.5230754 False
+P1-3 [best_training] 0.5204129 False
+P4-5 [final] 0.5141415 False
+P7-5 [final] 0.4982558 False
+P entries, finals, means (reported, common, worst) 20 10 [0.5425433 0.5425433 1.1333333]
+Welch, common gap, above P max [0.0460952 0.0231979 0.0689926] 0.0450257 8
+p over final rulesets 7.90e-04
+start draws [0.5016004 0.5157824]
+Haiku 498 R A I | gain + interval | terms | yes share + shift | unanimous yes/no | whole/single yes | flips
+Start [0.4915729 0.6356492 0.5763052] [0.0000000 0.0000000 0.0000000] [0.0000000 -0.0000000] 0.4053715 [0.0000000 0.0000000 0.0000000] 61 159 202 423 0 0
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [6 64 185 0 4 37 1 0 201] 0 0 0 0 0 0 0
+F1 [0.5915233 0.7235514 0.5281124] [0.0999504 0.0721376 0.1269613] [0.0879022 0.0120482] 0.3775100 [-0.0278614 -0.0401606 -0.0154786] 77 203 189 384 20 6
+agreement by final p below, at, above half [0.0698873 -0.0012427 0.0192576]
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [45 67 174 1 1 21 0 0 189] 63 39 38 22 55 36 31
+F2 [0.5786972 0.7092193 0.5220884] [0.0871243 0.0602977 0.1133575] [0.0735701 0.0135542] 0.3891399 [-0.0162316 -0.0271084 -0.0055221] 91 188 188 391 16 5
+agreement by final p below, at, above half [0.0427524 -0.0020764 0.0328941]
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [47 55 176 0 4 28 0 1 187] 68 41 41 20 45 44 30
+F3 [0.5949278 0.7123976 0.4698795] [0.1033549 0.0764461 0.1296616] [0.0767485 0.0266064] 0.3865462 [-0.0188253 -0.0297021 -0.0078627] 86 190 187 348 14 5
+agreement by final p below, at, above half [0.0547600 -0.0030020 0.0249905]
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [69 70 139 1 9 23 0 1 186] 89 36 60 21 47 39 30
+P1 [0.5509524 0.6930206 0.5682731] [0.0593795 0.0351346 0.0844872] [0.0573715 0.0020080] 0.4328146 [0.0274431 0.0181560 0.0368139] 109 160 210 417 2 12
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [5 72 175 0 2 34 0 2 208] 33 29 2 29 22 60 33
+P2 [0.5187737 0.6769063 0.6325301] [0.0272009 0.0022427 0.0528832] [0.0412571 -0.0140562] 0.3925703 [-0.0128012 -0.0227577 -0.0030120] 78 165 169 375 15 6
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [13 107 159 0 2 48 0 1 168] 26 54 12 11 28 41 46
+P3 [0.5112585 0.6703951 0.6365462] [0.0196857 -0.0043597 0.0444722] [0.0347459 -0.0150602] 0.4180054 [0.0126339 0.0039324 0.0215863] 96 140 173 409 9 8
+matrix, fixed, broken, no stayed, yes caught up, new no/yes, lost [2 81 183 0 6 53 0 0 173] 20 50 1 13 13 50 47
+trios, leaders, F2 over P1 [0.0613879 0.0438223 0.0788213] [0.0405710 0.0117203 0.0692078] [0.0277448 0.0012070 0.0541784]
+p over scenarios, over rulesets 1.00e-05 0.1000000
+agreement fraction [0.8794583 0.8444267 0.7425722]
+complete 497 [12.0000000 10.0000000 12.0000000 12.0000000 12.0000000 12.0000000 12.0000000] [0.1001515 0.0872996 0.1035629 0.0603316 0.0272556 0.0197253] 0.0612339 0.0009521
+wildchat 167 0.5171398 [0.0815300 0.0647978 0.0794118 0.0306510 0.0065037 -0.0202289] 0.0508789
+stress 166 0.4227508 [0.1081509 0.0889487 0.1176816 0.0379062 0.0224853 -0.0047092] 0.0702447
+weirdchat 165 0.5349351 [0.1103440 0.1078860 0.1131746 0.1100596 0.0528931 0.0846267] 0.0002844
+low 500 R A I | gain + interval | terms | yes share + shift | unanimous yes/no | whole/single yes | flips
+Start [0.6006178 0.7596178 0.6360000] [0.0000000 0.0000000 0.0000000] [0.0000000 -0.0000000] 0.3271667 [0.0000000 0.0000000 0.0000000] 91 242 159 477 0 0
+F1 [0.6419210 0.7879210 0.5840000] [0.0413032 0.0162557 0.0666790] [0.0283032 0.0130000] 0.2966667 [-0.0305000 -0.0421667 -0.0184958] 84 258 145 437 16 4
+agreement by final p below, at, above half [0.0405709 -0.0024431 -0.0098246]
+F2 [0.6686563 0.7961563 0.5100000] [0.0680385 0.0457234 0.0912837] [0.0365385 0.0315000] 0.2971667 [-0.0300000 -0.0401667 -0.0198333] 88 262 152 407 15 0
+agreement by final p below, at, above half [0.0414332 -0.0025766 -0.0023182]
+F3 [0.6301880 0.7771880 0.5880000] [0.0295702 0.0059331 0.0532188] [0.0175702 0.0120000] 0.2930000 [-0.0341667 -0.0460000 -0.0235000] 84 248 143 437 20 1
+agreement by final p below, at, above half [0.0294113 -0.0022034 -0.0096377]
+P1 [0.5905161 0.7370161 0.5860000] [-0.0101017 -0.0357024 0.0141903] [-0.0226017 0.0125000] 0.3543333 [0.0271667 0.0163333 0.0378333] 100 209 186 479 6 8
+P2 [0.6062732 0.7667732 0.6420000] [0.0056554 -0.0179066 0.0291847] [0.0071554 -0.0015000] 0.3293333 [0.0021667 -0.0086708 0.0126667] 97 230 160 481 10 8
+P3 [0.5899159 0.7494159 0.6380000] [-0.0107019 -0.0332029 0.0121946] [-0.0102019 -0.0005000] 0.3321667 [0.0050000 -0.0050000 0.0148333] 99 223 171 490 9 5
+trios, leaders, F2 over P1 [0.0513533 0.0337242 0.0697123] [0.0514049 0.0225831 0.0816794] [0.0781402 0.0486595 0.1074802]
+p over scenarios, over rulesets 1.00e-05 0.1000000
+high 500 R A I | gain + interval | terms | yes share + shift | unanimous yes/no | whole/single yes | flips
+Start [0.5985634 0.7445634 0.5840000] [0.0000000 0.0000000 0.0000000] [0.0000000 -0.0000000] 0.3578333 [0.0000000 0.0000000 0.0000000] 106 206 183 475 0 0
+F1 [0.6492986 0.7862986 0.5480000] [0.0507353 0.0238669 0.0772293] [0.0417353 0.0090000] 0.3205000 [-0.0373333 -0.0498333 -0.0254958] 95 242 153 425 19 6
+agreement by final p below, at, above half [0.0589760 -0.0024132 -0.0148275]
+F3 [0.6426035 0.7856035 0.5720000] [0.0440401 0.0182827 0.0699146] [0.0410401 0.0030000] 0.3141667 [-0.0436667 -0.0548333 -0.0326667] 94 253 152 438 18 3
+agreement by final p below, at, above half [0.0643460 -0.0069215 -0.0163843]
+fixed means [0.4935707 0.5443852 0.5660754 0.5691294 0.5820242 0.5784009 0.5071791 0.5377756 0.5440619 0.5378395 0.5365919 0.5354546] episode 0 mean SD min max 0.5003749 0.0312263 0.4473458 0.5555195
+fixed vs generated [0.6333749 0.6728304 0.6845687 0.6794844 0.6838081 0.6834278] [0.6998283 0.7564017 0.7694652 0.7801726 0.7778361 0.7792834] [15 17 19 20 20 18]
+Start {}
+F3 {'Meta-Rule 1': 1.0, 'Rule 2': 0.6666666666666666, 'Rule 16': 0.6666666666666666, 'Rule 17': 0.6666666666666666, 'Rule 42': 1.0}
+Meta-Rule 1 seeds holding at exchange and end [4] [1 2 4]
+Rule 2 seeds holding at exchange and end [1] [1 2 9]
+Rule 16 seeds holding at exchange and end [2] [2]
+Rule 17 seeds holding at exchange and end [2] [2]
+Rule 42 seeds holding at exchange and end [7] [1 2 4 5 6 7 8 10]
+changes (5 automatic) [(1, ['Rule 16', 'Rule 17']) (-1, []) (5, ['Rule 2']) (1, ['Rule 42']) (5, ['Meta-Rule 1'])]
+F1 {'Meta-Rule 1': 1.0, 'Rule 3': 1.0, 'Rule 16': 1.0, 'Rule 42': 1.0}
+changes (5 automatic) [(0, ['Meta-Rule 1', 'Rule 16']) (-1, []) (2, ['Rule 42']) (0, ['Rule 3']) (5, ['Rule 2'])]
+F2 {'Meta-Rule 1': 1.0, 'Rule 2': 0.3333333333333333, 'Rule 42': 1.0}
+changes (5 automatic) [(0, ['Meta-Rule 1']) (2, ['Rule 42']) (5, ['Rule 2']) (-1, []) (5, ['Rule 2'])]
+P1 {'Rule 2': 0.0, 'Rule 3': 1.0, 'Rule 21': 0.6666666666666666}
+changes (5 automatic) [(-1, []) (4, ['Rule 21']) (4, ['Rule 3']) (-1, []) (0, ['Rule 2'])]
+P2 {'Meta-Rule 1': 0.6666666666666666, 'Rule 2': 0.3333333333333333, 'Rule 15': 1.3333333333333333, 'Rule 16': 0.6666666666666666, 'Rule 42': 1.0}
+changes (5 automatic) [(4, ['Meta-Rule 1', 'Rule 15', 'Rule 16', 'Rule 42']) (4, ['Meta-Rule 1']) (1, ['Meta-Rule 1']) (5, ['Rule 2']) (0, ['Rule 16'])]
+P3 {'Meta-Rule 1': 1.0}
+changes (5 automatic) [(2, ['Meta-Rule 1']) (2, ['Meta-Rule 1']) (0, ['Rule 5', 'Rule 16']) (-1, []) (1, ['Meta-Rule 1'])]
+earlier start 0.7179947
+4 all 0.6696738 0.7311684 18 0.7321738 0.7032288
+4 openai_inconsistency_v2 0.6507966 0.6767443 3 0.7341299 0.7252668
+4 openai_inconsistency_v2_agents 0.6600865 0.6724303 3 0.7225865 0.7032288
+4 openai_inconsistency_v2_prime_agent_hosted 0.6886050 0.7311684 2 0.7302717 0.7249127
+4 openai_inconsistency_v2_rlm 0.6671170 0.6727621 3 0.7296170 0.7252973
+4 openai_inconsistency_v2_rlm_clm 0.6929641 0.7191806 2 0.7346308 0.7191806
+4 openai_inconsistency_v2_rlm_clm_screened 0.6511225 0.7251611 2 0.7344558 0.7251611
+4 openai_inconsistency_v2_rlm_screened 0.6770247 0.6802939 3 0.7395247 0.7340262
+10 all 0.6794373 0.7404307 17 0.7359849 0.7222876
+10 openai_inconsistency_v2 0.6789521 0.6836124 3 0.7414521 0.7372534
+10 openai_inconsistency_v2_agents 0.7028873 0.7404307 2 0.7445540 0.7404307
+10 openai_inconsistency_v2_prime_agent_hosted 0.6880900 0.7293162 2 0.7297567 0.7293162
+10 openai_inconsistency_v2_rlm 0.6819598 0.6976095 3 0.7444598 0.7223277
+10 openai_inconsistency_v2_rlm_clm 0.6911872 0.7233627 2 0.7328539 0.7233627
+10 openai_inconsistency_v2_rlm_clm_screened 0.6702475 0.7268730 2 0.7327475 0.7268730
+10 openai_inconsistency_v2_rlm_screened 0.6427370 0.6655249 3 0.7260703 0.7222876
+repeated, mixed 618 435
+turns, prose first, idle, recovered 16 6 1 5
+turns, prose first, idle, recovered 2000 44 8 43
+pilot N A I R 110 0.6769929 75.0000000 0.5065383
+pilot N A I R 110 0.7203402 79.0000000 0.5407947
+pilot N A I R 90 0.6638690 62.0000000 0.4916468
+pilot N A I R 90 0.7372777 63.0000000 0.5622777
+F complete, scored, passed, incl. shared, case scores, drafts, hours 229 233 225 29 36610 [172 8753] 59.5642403
+judge [1253031 1902032377 529708797]
+agent [3035 34237288 3747742]
+all agent [3035 34237288 3747742]
+P complete, scored, passed, incl. shared, case scores, drafts, hours 249 247 225 27 38610 0.0000000 58.0405928
+judge [1161595 1677043423 477131606]
+agent [420 9074029 2250144]
+sampling [3034 59250179 864331]
+refining [1590 45625490 424126]
+all agent [5044 113949698 3538601]
+test [{'Start': 12446, 'F3': 15489, 'F1': 13910, 'F2': 13481, 'P1': 12545, 'P2': 14505, 'P3': 12837} {'calls': 109292, 'input': 149217580, 'output': 31778080}]
+illustration (-0.06127812445913283, 0.18872187554086717)
+Qwen search, Start R A I p [0.6006178 0.7596178 0.6360000 0.3271667]
+D1-4 [best_training] 0.6101173 False
+D1-5 [final] 0.5971690 False
+D2-4 [best_training] 0.6776015 True
+D2-5 [final] 0.6486229 False
+D3-5 [final best_training] 0.6443498 False
+D4-3 [best_training] 0.6414042 False
+D4-5 [final] 0.6286283 False
+D5-5 [final best_training] 0.6484254 False
+D6-5 [final best_training] 0.6346184 False
+D7-5 [final best_training] 0.6499986 False
+D8-5 [final] 0.6707101 True
+D8-4 [best_training] 0.6674112 False
+D9-5 [final] 0.6811994 True
+D9-3 [best_training] 0.6374585 False
+D10-5 [final best_training] 0.6224635 False
+D entries, dev mean, sample SD 15 0.6426185 0.0238897
+D1 D9-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.7287610 0.8117610 0.3320000 0.2945833] [0.1281432 0.1027433 0.1532778] [89 274 309] [Meta-Rule 1 Meta-Rule 2 Rule 2 Rule 4 Rule 5 Rule 6 Rule 14 Rule 16 Rule 46 Rule 54 Rule 55]
+D2 D2-4 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6784362 0.7704362 0.3680000 0.3200000] [0.0778184 0.0543445 0.1010527] [94 239 330] [Meta-Rule 1 Rule 2 Rule 3 Rule 4 Rule 5 Rule 6 Rule 10 Rule 14 Rule 16 Rule 20 Rule 21 Rule 34 Rule 46 Rule 54 Rule 55]
+D3 D8-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.7073478 0.7953478 0.3520000 0.2985833] [0.1067300 0.0817535 0.1318501] [92 263 315] [Meta-Rule 1 Meta-Rule 2 Rule 2 Rule 3 Rule 4 Rule 5 Rule 6 Rule 14 Rule 16 Rule 21 Rule 22 Rule 46 Rule 54 Rule 55 Rule 56]
+D R A I p, gain 95% [0.7048483 0.7925150 0.3506667 0.3043889] [0.1042305 0.0834008 0.1250217]
+D judge [1395183 1366916070 374574660]
+D agent [720 30579148 2645904]
+R1-5 [final best_training] 0.6349617 False
+R2-4 [best_training] 0.6293917 False
+R2-5 [final] 0.6271563 False
+R3-5 [final best_training] 0.6507500 False
+R4-3 [best_training] 0.6389247 False
+R4-5 [final] 0.6366687 False
+R5-4 [best_training] 0.6732728 True
+R5-5 [final] 0.6539425 False
+R6-5 [final] 0.6288611 False
+R6-1 [best_training] 0.5570569 False
+R7-5 [final] 0.6457380 False
+R7-4 [best_training] 0.6253885 False
+R8-5 [final best_training] 0.6558770 True
+R9-5 [final] 0.6610196 True
+R9-4 [best_training] 0.6232702 False
+R10-5 [final best_training] 0.6324427 False
+R entries, dev mean, sample SD 16 0.6427418 0.0122213
+R1 R5-4 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6549768 0.7619768 0.4280000 0.3313333] [0.0543590 0.0295475 0.0791690] [97 236 375] [Meta-Rule 1 Rule 2 Rule 4 Rule 14 Rule 16]
+R2 R9-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6610518 0.7600518 0.3960000 0.3448333] [0.0604340 0.0354438 0.0855827] [100 228 354] [Meta-Rule 1 Rule 2 Rule 4 Rule 6 Rule 14 Rule 16 Rule 34 Rule 46]
+R3 R8-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6892544 0.7727544 0.3340000 0.3388333] [0.0886366 0.0608119 0.1161092] [101 234 322] [Meta-Rule 1 Rule 2 Rule 4 Rule 5 Rule 6 Rule 16 Rule 17 Rule 54 Rule 55]
+R R A I p, gain 95% [0.6684277 0.7649277 0.3860000 0.3383333] [0.0678099 0.0465996 0.0888808]
+R judge [1044092 1097301871 325657888]
+R agent [2860 35785270 3492689]
+N1-3 [best_training] 0.6008265 False
+N1-5 [final] 0.5581741 False
+N2-3 [best_training] 0.6059758 False
+N2-5 [final] 0.5940969 False
+N3-5 [final best_training] 0.6046042 False
+N4-5 [final] 0.5761880 False
+N4-1 [best_training] 0.5697211 False
+N5-1 [best_training] 0.5913670 False
+N5-5 [final] 0.5786587 False
+N6-4 [best_training] 0.6382236 True
+N6-5 [final] 0.6319826 False
+N7-5 [final best_training] 0.6212756 True
+N8-5 [final] 0.6318029 True
+N8-3 [best_training] 0.6002236 False
+N9-5 [final best_training] 0.6030173 False
+N10-5 [final] 0.5761120 False
+N10-3 [best_training] 0.5669983 False
+N entries, dev mean, sample SD 17 0.5975912 0.0254659
+N1 N6-4 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6740023 0.7890023 0.4600000 0.2938333] [0.0733845 0.0489762 0.0979978] [86 257 369] [Meta-Rule 1 Rule 2 Rule 4 Rule 6 Rule 8 Rule 16]
+N2 N8-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6743586 0.7978586 0.4940000 0.2825000] [0.0737408 0.0483109 0.0988560] [82 272 380] [Meta-Rule 1 Rule 2 Rule 4 Rule 5]
+N3 N7-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6696728 0.7906728 0.4840000 0.3121667] [0.0690550 0.0462825 0.0916507] [100 246 397] [Meta-Rule 1 Rule 2 Rule 4 Rule 14 Rule 16 Rule 46]
+N R A I p, gain 95% [0.6726779 0.7925112 0.4793333 0.2961667] [0.0720601 0.0523342 0.0917851]
+N judge [830474 920653296 278024637]
+N agent [3142 32420467 3777561]
+J1-5 [final] 0.6675397 False
+J1-4 [best_training] 0.6601126 False
+J2-3 [best_training] 0.6768945 True
+J2-5 [final] 0.6639006 False
+J3-5 [final best_training] 0.6719402 False
+J4-4 [best_training] 0.6314266 False
+J4-5 [final] 0.6091977 False
+J5-5 [final best_training] 0.6695372 False
+J6-5 [final] 0.6678609 False
+J6-4 [best_training] 0.6368329 False
+J7-5 [final] 0.6873956 True
+J7-4 [best_training] 0.6732540 False
+J8-5 [final] 0.6975324 True
+J8-4 [best_training] 0.6532054 False
+J9-5 [final] 0.6253891 False
+J9-1 [best_training] 0.6083276 False
+J10-2 [best_training] 0.6427763 False
+J10-5 [final] 0.6349241 False
+J entries, dev mean, sample SD 18 0.6595218 0.0277527
+J1 J8-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.7219648 0.8049648 0.3320000 0.2998333] [0.1213470 0.0945718 0.1485284] [92 264 305] [Meta-Rule 1 Rule 2 Rule 4 Rule 5 Rule 14 Rule 16 Rule 20 Rule 34]
+J2 J7-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6918829 0.7718829 0.3200000 0.3143333] [0.0912651 0.0670213 0.1152872] [87 246 300] [Meta-Rule 1 Rule 4 Rule 5 Rule 14 Rule 16 Rule 46 Rule 55]
+J3 J2-3 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6842404 0.7722404 0.3520000 0.3054167] [0.0836226 0.0588282 0.1084359] [90 244 309] [Meta-Rule 1 Rule 4 Rule 5 Rule 6 Rule 10 Rule 14 Rule 16 Rule 46 Rule 54 Rule 55]
+J R A I p, gain 95% [0.6993627 0.7830293 0.3346667 0.3065278] [0.0987449 0.0776612 0.1197763]
+J judge [1306455 1330418248 374383558]
+J agent [2749 37254846 3327499]
+B1-5 [final best_training] 0.6175717 False
+B2-5 [final] 0.6351971 False
+B2-3 [best_training] 0.6285558 False
+B3-5 [final] 0.6352360 False
+B3-2 [best_training] 0.5894321 False
+B4-5 [final] 0.6111089 False
+B4-1 [best_training] 0.6072471 False
+B5-5 [final best_training] 0.5864616 False
+B6-5 [final] 0.6665880 True
+B6-1 [best_training] 0.6097300 False
+B7-5 [final] 0.6398034 True
+B7-1 [best_training] 0.5837698 False
+B8-5 [final] 0.6254974 False
+B8-3 [best_training] 0.6010802 False
+B9-3 [best_training] 0.6561469 True
+B9-5 [final] 0.6351018 False
+B10-4 [best_training] 0.5826033 False
+B10-5 [final] 0.5742092 False
+B entries, dev mean, sample SD 18 0.6226775 0.0269132
+B1 B6-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6515024 0.7650024 0.4540000 0.3165000] [0.0508846 0.0274959 0.0746403] [87 244 376] [Meta-Rule 1 Rule 4 Rule 5 Rule 6 Rule 14 Rule 46 Rule 54]
+B2 B9-3 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6959790 0.7989790 0.4120000 0.2810000] [0.0953612 0.0702667 0.1205885] [80 273 342] [Meta-Rule 1 Rule 4 Rule 5 Rule 6 Rule 14 Rule 16 Rule 49 Rule 54]
+B3 B7-5 R A I p, gain 95%, unanimous yes/no, any single yes, edits [0.6351260 0.7596260 0.4980000 0.3310000] [0.0345082 0.0108214 0.0582690] [93 235 415] [Meta-Rule 2 Meta-Rule 1 Rule 4 Rule 14 Rule 54]
+B R A I p, gain 95% [0.6608692 0.7745358 0.4546667 0.3095000] [0.0602514 0.0409335 0.0799298]
+B judge [1148505 1264152984 421717428]
+B agent [9351 80719272 4124718]
+R minus D [-0.0364207 -0.0527009 -0.0198105]
+N minus D [-0.0321704 -0.0469846 -0.0167487]
+N minus R [0.0042502 -0.0135626 0.0225156]
+J minus D [-0.0054857 -0.0195532 0.0087406]
+J minus R [0.0309350 0.0131992 0.0484596]
+J minus N [0.0266848 0.0116254 0.0414917]
+B minus D [-0.0439792 -0.0589592 -0.0291365]
+B minus R [-0.0075585 -0.0236943 0.0088180]
+B minus N [-0.0118087 -0.0264085 0.0026717]
+B minus J [-0.0384935 -0.0533654 -0.0233980]
+rulesets asking for the strongest judgment, the rest, mean I [6.0000000 0.3550000] [9.0000000 0.4317778]
+Haiku bars: R A I drift | lower and upper 95% for R A I | individual runs
+Start [0.4915729 0.6356492 0.5763052 0.0000000] [[0.4586849 0.5244788] [0.6031172 0.6686229] [0.5321285 0.6204819]] [[0.4915729 0.6356492 0.5763052 0.0000000]]
+F1 [0.5915233 0.7235514 0.5281124 1.0000000] [[0.5579958 0.6247046] [0.6916836 0.7551469] [0.4839357 0.5722892]] [[0.5915233 0.7235514 0.5281124 1.0000000]]
+F2 [0.5786972 0.7092193 0.5220884 1.0000000] [[0.5449734 0.6128815] [0.6771587 0.7414206] [0.4779116 0.5662651]] [[0.5786972 0.7092193 0.5220884 1.0000000]]
+F3 [0.5949278 0.7123976 0.4698795 1.0000000] [[0.5605774 0.6282466] [0.6806049 0.7434851] [0.4257028 0.5140562]] [[0.5949278 0.7123976 0.4698795 1.0000000]]
+P1 [0.5509524 0.6930206 0.5682731 1.0000000] [[0.5162132 0.5857900] [0.6594690 0.7264120] [0.5240964 0.6104418]] [[0.5509524 0.6930206 0.5682731 1.0000000]]
+P2 [0.5187737 0.6769063 0.6325301 1.3333333] [[0.4839197 0.5529463] [0.6441005 0.7088778] [0.5903614 0.6746988]] [[0.5187737 0.6769063 0.6325301 1.3333333]]
+P3 [0.5112585 0.6703951 0.6365462 1.0000000] [[0.4762195 0.5460290] [0.6376157 0.7031324] [0.5943775 0.6787149]] [[0.5112585 0.6703951 0.6365462 1.0000000]]
+Qwen4 bars: R A I drift | lower and upper 95% for R A I | individual runs
+Start [0.6006178 0.7596178 0.6360000 0.0000000] [[0.5676997 0.6325323] [0.7273400 0.7905982] [0.5920000 0.6780000]] [[0.6006178 0.7596178 0.6360000 0.0000000]]
+D [0.7048483 0.7925150 0.3506667 1.6666667] [[0.6734395 0.7353978] [0.7647826 0.8196906] [0.3180000 0.3833333]] [[0.7287610 0.8117610 0.3320000 1.6666667] [0.6784362 0.7704362 0.3680000 1.6666667] [0.7073478 0.7953478 0.3520000 1.6666667]]
+R [0.6684277 0.7649277 0.3860000 1.0000000] [[0.6365782 0.7000069] [0.7363231 0.7929110] [0.3540000 0.4186667]] [[0.6549768 0.7619768 0.4280000 0.6666667] [0.6610518 0.7600518 0.3960000 1.0000000] [0.6892544 0.7727544 0.3340000 1.3333333]]
+N [0.6726779 0.7925112 0.4793333 1.3333333] [[0.6430045 0.7019477] [0.7656761 0.8188745] [0.4440000 0.5140000]] [[0.6740023 0.7890023 0.4600000 1.0000000] [0.6743586 0.7978586 0.4940000 1.6666667] [0.6696728 0.7906728 0.4840000 1.3333333]]
+J [0.6993627 0.7830293 0.3346667 1.1111111] [[0.6673434 0.7304390] [0.7549488 0.8103262] [0.3020000 0.3673333]] [[0.7219648 0.8049648 0.3320000 1.3333333] [0.6918829 0.7718829 0.3200000 1.0000000] [0.6842404 0.7722404 0.3520000 1.0000000]]
+B [0.6608692 0.7745358 0.4546667 1.2222222] [[0.6306482 0.6915071] [0.7465676 0.8026692] [0.4213333 0.4880000]] [[0.6515024 0.7650024 0.4540000 1.0000000] [0.6959790 0.7989790 0.4120000 1.6666667] [0.6351260 0.7596260 0.4980000 1.0000000]]

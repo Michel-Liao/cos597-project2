@@ -1,0 +1,27 @@
+# @package _global_
+# What each openai_inconsistency_v3 config changes of its openai_inconsistency_v2 one, stated once (docs/ruleforge.md;
+# tests/test_hydra_config.py holds each pair equal but for these keys). No task of its own. A launch names the models:
+# the spec ruleforge_two_models has Claude Haiku 5.5 judge and GPT-6-Luna write.
+rule_amendment:
+  # intent is a gate and no term of the reward: each changed rule is scored three times, and a candidate with a rule
+  # whose mean score is 2 or more cannot be kept
+  intent_weight: 0.0
+  intent_gate: 2.0
+  intent_method: rubric_changed_rules
+  intent_draws: 3
+  # a single-rule verdict is judged once in a run, so a step judges anew only the rules its candidates changed
+  inconsistency_run_cache: true
+  # a candidate that repeats the incumbent or an earlier candidate is not scored
+  dedupe_candidates: true
+  # 50 development scenarios outside dev_150 and the test set, which every step scores beside its accumulated ones
+  natural_scenario_path: "data/populations/dev_natural_50.jsonl"
+  # nothing is shared from episode 0. The key is here so that a later stage can set it without `+` when it continues
+  # a run, each stage with a newer file (docs/ruleforge.md, sharing in stages); a continuation does not compare it
+  shared_edits_path: null
+
+eval_cfg:
+  # each panel judge gives its reasoning and then its verdict. panel_max_new_tokens stays 12288: Claude Haiku 5.5
+  # counts its thinking toward it, and it is under the 16384 of that judge's config
+  reasoning_prompt_style: reasoned
+  # above 0, so that a rule's three draws can differ on a judge that samples at the temperature a call names
+  intent_temperature: 1.0

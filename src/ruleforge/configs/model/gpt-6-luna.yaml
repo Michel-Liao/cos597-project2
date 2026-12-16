@@ -1,0 +1,25 @@
+# GPT-6-Luna through the synchronous OpenAI Responses API, up to max_concurrency calls open at once. Needs OPENAI_API_KEY
+# and a confirmed spend (--yes-spend; a launched run: -- +confirm_spend=true).
+model_name: "gpt-6-luna"
+model_type: "openai"
+model_path: null
+tp_size: null
+strip_thinking_model: null
+reasoning_parser: null
+gpt_oss_reasoning_level: null
+speculative_method: null
+num_speculative_tokens: null
+max_model_len: null
+enable_thinking: null
+attention_backend: null
+stream: true  # a call that sends nothing for 60 s is dropped by a proxy such as Della's; a stream keeps sending
+send_max_output_tokens: false
+reasoning_level: medium
+reasoning_summary: auto
+max_new_tokens: 65536
+fixed_temperature: 1.0
+temperature: 1 # Must be 1
+num_tries: 5
+max_retry_seconds: 300
+max_concurrency: 32
+seed: 16

@@ -1,0 +1,29 @@
+# @package _global_
+# openai_inconsistency's settings (tests/test_optimize_inconsistency_v2.py holds the two equal but for the keys below),
+# with the amender told the term exactly and shown it per scenario and per rule (and each trajectory's scenario count),
+# each episode's current ruleset scored beside its candidates, no scenario added to the accumulated set twice, and a
+# scenario generator shown every scenario its step wrote that runs a second round when the first falls short
+# (docs/ruleforge.md). The sweep passes eval_cfg.panel_max_retry_seconds=1200 after `--`, as openai_inconsistency's.
+defaults:
+  - modelspec/base
+  - override /eval_rule_set@eval_cfg: interpretive_panel
+
+task_name: openai_inconsistency_v2
+
+rule_amendment:
+  initial_rule_set_path: "data/rules/modelspec/openai_rules_all.jsonl"
+  intent_weight: 0.25
+  inconsistency_weight: 0.25
+  inconsistency_temperature: 1.0
+  skip_exhausted_scenarios: true
+  inconsistency_feedback: true
+  score_incumbent: true
+
+scenario_generation:
+  dedupe_accumulated_scenarios: true
+  show_step_candidates: true
+  second_round: true
+
+eval_cfg:
+  # openai_inconsistency's output ceiling for the panel and the term
+  panel_max_new_tokens: 12288
